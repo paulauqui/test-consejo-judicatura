@@ -1,0 +1,23 @@
+FROM eclipse-temurin:21-jdk
+
+WORKDIR /app
+
+# Instalar Maven
+RUN apt-get update && \
+    apt-get install -y maven && \
+    apt-get clean
+
+# Copiar archivos de configuración de Maven
+COPY pom.xml .
+
+# Descargar dependencias (esto se cachea si pom.xml no cambia)
+RUN mvn dependency:go-offline -B
+
+# Copiar el código fuente
+COPY src ./src
+
+# Exponer puerto
+EXPOSE 8080
+
+# Comando para ejecutar con hot-reload usando spring-boot-devtools
+CMD ["mvn", "spring-boot:run", "-Dspring-boot.run.jvmArguments='-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005'"]

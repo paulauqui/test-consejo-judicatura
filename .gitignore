@@ -1,0 +1,46 @@
+# Java / Maven (Backend)
+Api/target/
+Api/.mvn/
+Api/mvnw
+Api/mvnw.cmd
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node / Angular (Frontend)
+Web/node_modules/
+Web/dist/
+Web/.angular/
+Web/coverage/
+Web/*.log
+Web/npm-debug.log*
+Web/yarn-debug.log*
+Web/yarn-error.log*
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker
+.dockerignore
+
+# Environment
+.env
+.env.local
+.env.*.local
