@@ -10,10 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Controlador REST - Capa de interfaz
- * Expone los endpoints de la API
- */
+
 @RestController
 @RequestMapping("/api/funcionarios")
 @CrossOrigin(origins = "http://localhost:4200")

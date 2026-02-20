@@ -11,10 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Implementación del servicio de aplicación
- * Coordina los casos de uso del dominio
- */
 @Service
 @Transactional
 public class FuncionarioServiceImpl implements FuncionarioService {
@@ -26,13 +22,11 @@ public class FuncionarioServiceImpl implements FuncionarioService {
     }
     
     @Override
-    public FuncionarioDTO createFuncionario(CreateFuncionarioDTO dto) {
-        // Validar que la cédula no exista
+    public FuncionarioDTO createFuncionario(CreateFuncionarioDTO dto) {        
         if (repository.existsByCedula(dto.getCedula())) {
             throw new IllegalArgumentException("Ya existe un funcionario con la cédula: " + dto.getCedula());
         }
         
-        // Crear entidad de dominio
         Funcionario funcionario = new Funcionario(
             dto.getCedula(),
             dto.getNombres(),
@@ -41,13 +35,10 @@ public class FuncionarioServiceImpl implements FuncionarioService {
             dto.getEstado()
         );
         
-        // Validar reglas de dominio
         funcionario.validar();
         
-        // Persistir
         Funcionario savedFuncionario = repository.save(funcionario);
         
-        // Retornar DTO
         return toDTO(savedFuncionario);
     }
     
@@ -56,24 +47,20 @@ public class FuncionarioServiceImpl implements FuncionarioService {
         Funcionario funcionario = repository.findById(id)
             .orElseThrow(() -> new FuncionarioNotFoundException("Funcionario no encontrado con ID: " + id));
         
-        // Validar que la cédula no esté siendo usada por otro funcionario
         repository.findByCedula(dto.getCedula()).ifPresent(existing -> {
             if (!existing.getId().equals(id)) {
                 throw new IllegalArgumentException("La cédula ya está siendo usada por otro funcionario");
             }
         });
         
-        // Actualizar datos
         funcionario.setCedula(dto.getCedula());
         funcionario.setNombres(dto.getNombres());
         funcionario.setApellidos(dto.getApellidos());
         funcionario.setCargo(dto.getCargo());
         funcionario.setEstado(dto.getEstado());
         
-        // Validar reglas de dominio
         funcionario.validar();
         
-        // Persistir
         Funcionario updatedFuncionario = repository.save(funcionario);
         
         return toDTO(updatedFuncionario);
@@ -138,7 +125,6 @@ public class FuncionarioServiceImpl implements FuncionarioService {
         return toDTO(updatedFuncionario);
     }
     
-    // Mapper método privado
     private FuncionarioDTO toDTO(Funcionario funcionario) {
         return new FuncionarioDTO(
             funcionario.getId(),

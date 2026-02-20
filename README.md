@@ -2,6 +2,23 @@
 
 Solución full-stack completa con arquitectura DDD (Domain-Driven Design) para la gestión de funcionarios del Consejo de la Judicatura.
 
+## ⚡ Inicio Rápido
+
+**¿Primera vez?** Lee el [Quick Start Guide](QUICK-START.md) para configurar todo en minutos.
+
+```bash
+# 1. Crear base de datos PostgreSQL local
+createdb -U postgres funcionariosdb
+
+# 2. Iniciar con Docker (hot-reload incluido)
+./docker-start.sh
+```
+
+**Accede a:**
+
+- Frontend: http://localhost:4200
+- Backend: http://localhost:8080
+
 ## 🏗️ Arquitectura
 
 ### Backend (/Api) - Spring Boot 3.4 + Java 21
@@ -9,7 +26,7 @@ Solución full-stack completa con arquitectura DDD (Domain-Driven Design) para l
 - **Capa de Dominio**: Modelos de negocio puros sin anotaciones de frameworks
 - **Capa de Aplicación**: Servicios, DTOs y casos de uso
 - **Capa de Infraestructura**: Repositorios JPA, Controllers REST, manejo de excepciones
-- **Base de Datos**: H2 (desarrollo) / PostgreSQL (producción)
+- **Base de Datos**: PostgreSQL local (H2 para pruebas sin Docker)
 
 ### Frontend (/Web) - Angular 18+
 
@@ -19,6 +36,14 @@ Solución full-stack completa con arquitectura DDD (Domain-Driven Design) para l
 - **Arquitectura DDD**: Organización por core, features y shared
 
 ## 📋 Requisitos Previos
+
+### Para Docker (Recomendado)
+
+- Docker 20.10+
+- Docker Compose 2.0+
+- **PostgreSQL instalado y corriendo localmente**
+
+### Para desarrollo sin Docker
 
 ### Backend
 
@@ -73,24 +98,40 @@ La aplicación web estará disponible en: `http://localhost:4200`
 
 La forma más rápida y sencilla de ejecutar el proyecto completo con hot-reload automático.
 
-### Requisitos Docker
+### ⚠️ Requisitos Previos
 
 - Docker 20.10+
 - Docker Compose 2.0+
+- **PostgreSQL instalado y corriendo localmente** en puerto 5432
+- Base de datos `funcionariosdb` creada
 
-### Inicio Rápido con Scripts
+### 📝 Configuración PostgreSQL Local
+
+Este proyecto usa tu instalación **local de PostgreSQL** (no una imagen Docker).
+
+**Crear la base de datos:**
+
+```bash
+# Opción 1: Comando directo
+createdb -U postgres funcionariosdb
+
+# Opción 2: Desde psql
+psql -U postgres
+CREATE DATABASE funcionariosdb;
+\q
+```
+
+Para guía completa de configuración, consulta [POSTGRES-SETUP.md](POSTGRES-SETUP.md)
+
+### 🚀 Inicio Rápido con Scripts
 
 **Linux/Mac:**
 
 ```bash
-./start-docker.sh
+./docker-start.sh
 ```
 
-**Windows:**
-
-```bash
-start-docker.bat
-```
+El script verificará que PostgreSQL esté corriendo antes de iniciar.
 
 O manualmente:
 
@@ -101,9 +142,9 @@ docker-compose up --build
 
 Esto levantará:
 
-- **PostgreSQL** en puerto `5432`
 - **Backend API** en puerto `8080` (con hot-reload)
 - **Frontend Web** en puerto `4200` (con hot-reload)
+- Se conectará a tu **PostgreSQL local** en puerto `5432`
 
 ### 🔥 Características en modo desarrollo:
 
@@ -111,12 +152,13 @@ Esto levantará:
 ✅ **Hot-reload automático** en Frontend (Angular dev server)  
 ✅ **Volúmenes montados** - Los cambios en el código se reflejan inmediatamente  
 ✅ **Debug remoto** disponible en puerto `5005` para el backend  
-✅ **PostgreSQL** con persistencia de datos  
+✅ **Usa tu PostgreSQL local** - Datos persistentes fuera de Docker  
 ✅ **No necesitas instalar Java, Maven o Node.js**
 
-### 📖 Documentación completa Docker
+### 📖 Documentación completa
 
-Para guía detallada, troubleshooting y mejores prácticas, consulta [DOCKER.md](DOCKER.md)
+- [DOCKER.md](DOCKER.md) - Guía detallada Docker, troubleshooting y mejores prácticas
+- [POSTGRES-SETUP.md](POSTGRES-SETUP.md) - Configuración de PostgreSQL local
 
 ### Comandos útiles Docker:
 
@@ -134,9 +176,6 @@ docker-compose logs -f web
 # Detener servicios
 docker-compose down
 
-# Detener y eliminar volúmenes (limpia la BD)
-docker-compose down -v
-
 # Reconstruir imágenes
 docker-compose up --build
 
@@ -151,10 +190,12 @@ docker-compose exec web sh
 
 - **Frontend**: http://localhost:4200
 - **Backend API**: http://localhost:8080
-- **PostgreSQL**: localhost:5432
+- **PostgreSQL**: localhost:5432 (tu máquina local - NO en Docker)
   - Database: `funcionariosdb`
   - Usuario: `postgres`
   - Password: `postgres`
+
+**Nota:** PostgreSQL corre en tu máquina local, no en un contenedor Docker. Los contenedores Docker se conectan a tu PostgreSQL local usando `host.docker.internal`.
 
 ### Depuración remota (Backend):
 

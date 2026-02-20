@@ -1,8 +1,5 @@
 package com.consejojudicatura.application.dto;
 
-/**
- * DTO para transferir datos de Funcionario
- */
 public class FuncionarioDTO {
     
     private Long id;

@@ -4,9 +4,6 @@ import com.consejojudicatura.application.dto.CreateFuncionarioDTO;
 import com.consejojudicatura.application.dto.FuncionarioDTO;
 import java.util.List;
 
-/**
- * Interfaz del servicio de aplicación - Define los casos de uso
- */
 public interface FuncionarioService {
     
     FuncionarioDTO createFuncionario(CreateFuncionarioDTO dto);

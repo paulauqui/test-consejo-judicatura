@@ -1,6 +1,3 @@
-/**
- * Modelo de dominio - Funcionario
- */
 export interface Funcionario {
   id?: number;
   cedula: string;
@@ -11,9 +8,6 @@ export interface Funcionario {
   nombreCompleto?: string;
 }
 
-/**
- * DTO para crear y actualizar funcionarios
- */
 export interface CreateFuncionarioDTO {
   cedula: string;
   nombres: string;

@@ -9,9 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Repositorio JPA de Spring Data
- */
+
 @Repository
 public interface SpringDataFuncionarioRepository extends JpaRepository<FuncionarioEntity, Long> {
     

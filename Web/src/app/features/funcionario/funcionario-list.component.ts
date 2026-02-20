@@ -5,10 +5,6 @@ import { FuncionarioService } from "../../shared/services/funcionario.service";
 import { Funcionario } from "../../core/models/funcionario.model";
 import { FuncionarioFormComponent } from "./funcionario-form.component";
 
-/**
- * Componente de lista de funcionarios
- * Usa Standalone Components y Signals para el manejo de estado
- */
 @Component({
   selector: "app-funcionario-list",
   standalone: true,
@@ -140,16 +136,7 @@ import { FuncionarioFormComponent } from "./funcionario-form.component";
                         >
                           ✏️ Editar
                         </button>
-                        <button
-                          class="btn btn-sm"
-                          [class.btn-danger]="funcionario.estado"
-                          [class.btn-success]="!funcionario.estado"
-                          (click)="toggleEstado(funcionario)"
-                        >
-                          {{
-                            funcionario.estado ? "❌ Desactivar" : "✅ Activar"
-                          }}
-                        </button>
+
                         <button
                           class="btn btn-sm btn-danger"
                           (click)="deleteFuncionario(funcionario)"
@@ -169,10 +156,8 @@ import { FuncionarioFormComponent } from "./funcionario-form.component";
   `,
 })
 export class FuncionarioListComponent implements OnInit {
-  // Inyección de dependencias con inject()
   private funcionarioService = inject(FuncionarioService);
 
-  // Signals para el manejo de estado reactivo
   funcionarios = signal<Funcionario[]>([]);
   searchTerm = "";
   estadoFilter = signal<"all" | boolean>("all");
@@ -181,7 +166,6 @@ export class FuncionarioListComponent implements OnInit {
   successMessage = signal("");
   selectedFuncionario = signal<Funcionario | null>(null);
 
-  // Computed signals - valores derivados reactivos
   isEditing = computed(() => this.selectedFuncionario() !== null);
 
   activosCount = computed(
@@ -195,12 +179,10 @@ export class FuncionarioListComponent implements OnInit {
   filteredFuncionarios = computed(() => {
     let filtered = this.funcionarios();
 
-    // Filtrar por estado
     if (this.estadoFilter() !== "all") {
       filtered = filtered.filter((f) => f.estado === this.estadoFilter());
     }
 
-    // Filtrar por búsqueda
     if (this.searchTerm.trim()) {
       const term = this.searchTerm.toLowerCase();
       filtered = filtered.filter(
@@ -218,9 +200,6 @@ export class FuncionarioListComponent implements OnInit {
     this.loadFuncionarios();
   }
 
-  /**
-   * Cargar todos los funcionarios
-   */
   loadFuncionarios() {
     this.loading.set(true);
     this.errorMessage.set("");
@@ -237,24 +216,12 @@ export class FuncionarioListComponent implements OnInit {
     });
   }
 
-  /**
-   * Buscar funcionarios
-   */
-  onSearch() {
-    // El filtrado se hace automáticamente con el computed signal
-    // No necesitamos hacer nada más aquí
-  }
+  onSearch() {}
 
-  /**
-   * Filtrar por estado
-   */
   filterByEstado(estado: "all" | boolean) {
     this.estadoFilter.set(estado);
   }
 
-  /**
-   * Manejar guardado de funcionario
-   */
   handleSave(funcionario: Funcionario) {
     if (this.isEditing() && funcionario.id) {
       // Actualizar
@@ -287,24 +254,15 @@ export class FuncionarioListComponent implements OnInit {
     }
   }
 
-  /**
-   * Editar funcionario
-   */
   editFuncionario(funcionario: Funcionario) {
     this.selectedFuncionario.set({ ...funcionario });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /**
-   * Cancelar edición
-   */
   cancelEdit() {
     this.selectedFuncionario.set(null);
   }
 
-  /**
-   * Cambiar estado del funcionario
-   */
   toggleEstado(funcionario: Funcionario) {
     if (!funcionario.id) return;
 
@@ -324,9 +282,6 @@ export class FuncionarioListComponent implements OnInit {
       });
   }
 
-  /**
-   * Eliminar funcionario
-   */
   deleteFuncionario(funcionario: Funcionario) {
     if (!funcionario.id) return;
 
@@ -347,18 +302,12 @@ export class FuncionarioListComponent implements OnInit {
     }
   }
 
-  /**
-   * Mostrar mensaje de éxito
-   */
   private showSuccess(message: string) {
     this.successMessage.set(message);
     this.errorMessage.set("");
     setTimeout(() => this.successMessage.set(""), 3000);
   }
 
-  /**
-   * Mostrar mensaje de error
-   */
   private showError(message: string) {
     this.errorMessage.set(message);
     this.successMessage.set("");

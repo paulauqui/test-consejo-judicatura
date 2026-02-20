@@ -16,10 +16,6 @@ import {
 } from "@angular/forms";
 import { Funcionario } from "../../core/models/funcionario.model";
 
-/**
- * Componente de formulario para Funcionarios
- * Usa Reactive Forms con validaciones y Signals
- */
 @Component({
   selector: "app-funcionario-form",
   standalone: true,

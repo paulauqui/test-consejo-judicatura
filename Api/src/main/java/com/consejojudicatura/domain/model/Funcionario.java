@@ -17,7 +17,6 @@ public class Funcionario {
     public Funcionario() {
     }
     
-    // Constructor completo
     public Funcionario(Long id, String cedula, String nombres, String apellidos, String cargo, Boolean estado) {
         this.id = id;
         this.cedula = cedula;
@@ -27,7 +26,6 @@ public class Funcionario {
         this.estado = estado;
     }
     
-    // Constructor sin ID (para creación)
     public Funcionario(String cedula, String nombres, String apellidos, String cargo, Boolean estado) {
         this.cedula = cedula;
         this.nombres = nombres;
@@ -36,7 +34,6 @@ public class Funcionario {
         this.estado = estado;
     }
     
-    // Métodos de negocio
     public void activar() {
         this.estado = true;
     }
@@ -53,7 +50,6 @@ public class Funcionario {
         return this.nombres + " " + this.apellidos;
     }
     
-    // Validaciones de dominio
     public void validar() {
         if (cedula == null || cedula.length() != 10) {
             throw new IllegalArgumentException("La cédula debe tener exactamente 10 caracteres");
@@ -72,7 +68,6 @@ public class Funcionario {
         }
     }
     
-    // Getters y Setters
     public Long getId() {
         return id;
     }

@@ -4,10 +4,6 @@ import com.consejojudicatura.domain.model.Funcionario;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Interfaz de repositorio de dominio - Define el contrato
- * Sin dependencias de frameworks de persistencia
- */
 public interface FuncionarioRepository {
     
     Funcionario save(Funcionario funcionario);

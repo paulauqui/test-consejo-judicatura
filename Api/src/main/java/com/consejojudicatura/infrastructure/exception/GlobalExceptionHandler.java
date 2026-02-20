@@ -11,9 +11,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Manejador global de excepciones
- */
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     
@@ -67,7 +65,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
     
-    // Clases internas para respuestas de error
     public static class ErrorResponse {
         private int status;
         private String message;
@@ -79,7 +76,6 @@ public class GlobalExceptionHandler {
             this.timestamp = timestamp;
         }
         
-        // Getters
         public int getStatus() { return status; }
         public String getMessage() { return message; }
         public LocalDateTime getTimestamp() { return timestamp; }

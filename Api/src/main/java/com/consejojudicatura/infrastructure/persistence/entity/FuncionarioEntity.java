@@ -2,10 +2,7 @@ package com.consejojudicatura.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 
-/**
- * Entidad de persistencia JPA - Capa de infraestructura
- * Separada del modelo de dominio para mantener DDD puro
- */
+
 @Entity
 @Table(name = "funcionarios")
 public class FuncionarioEntity {
@@ -42,7 +39,6 @@ public class FuncionarioEntity {
         this.estado = estado;
     }
     
-    // Getters y Setters
     public Long getId() {
         return id;
     }

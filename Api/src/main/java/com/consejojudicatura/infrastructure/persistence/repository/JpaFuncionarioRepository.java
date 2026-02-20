@@ -10,10 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Implementación del repositorio de dominio usando Spring Data JPA
- * Adaptador entre el dominio y la infraestructura de persistencia
- */
+
 @Repository
 public class JpaFuncionarioRepository implements FuncionarioRepository {
     

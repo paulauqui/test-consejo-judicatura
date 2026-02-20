@@ -1,26 +1,6 @@
 version: "3.8"
 
 services:
-  # Base de datos PostgreSQL
-  db:
-    image: postgres:16-alpine
-    container_name: funcionarios-db
-    environment:
-      POSTGRES_DB: funcionariosdb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - funcionarios-network
-
   # Backend Spring Boot
   api:
     build:
@@ -29,27 +9,21 @@ services:
     container_name: funcionarios-api
     ports:
       - "8080:8080"
-      - "5005:5005" # Puerto para debug remoto
+      - "5005:5005"
     environment:
-      # Configuración de base de datos
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/funcionariosdb
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/funcionariosdb
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_PASSWORD:
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
       SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
-      # CORS
+
       SPRING_WEB_CORS_ALLOWED_ORIGINS: http://localhost:4200
     volumes:
-      # Montar código fuente para hot-reload
       - ./Api/src:/app/src
-      # Maven cache
       - maven_cache:/root/.m2
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - funcionarios-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
 
   # Frontend Angular
@@ -61,26 +35,16 @@ services:
     ports:
       - "4200:4200"
     volumes:
-      # Montar código fuente para hot-reload
       - ./Web/src:/app/src
       - ./Web/angular.json:/app/angular.json
       - ./Web/tsconfig.json:/app/tsconfig.json
-      # Evitar montar node_modules
       - /app/node_modules
     environment:
       - NODE_ENV=development
     depends_on:
       - api
-    networks:
-      - funcionarios-network
     restart: unless-stopped
 
 volumes:
-  postgres_data:
-    driver: local
   maven_cache:
     driver: local
-
-networks:
-  funcionarios-network:
-    driver: bridge

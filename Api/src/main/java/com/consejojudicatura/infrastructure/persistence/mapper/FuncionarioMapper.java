@@ -4,10 +4,7 @@ import com.consejojudicatura.domain.model.Funcionario;
 import com.consejojudicatura.infrastructure.persistence.entity.FuncionarioEntity;
 import org.springframework.stereotype.Component;
 
-/**
- * Mapper entre modelo de dominio y entidad de persistencia
- * Mantiene la separación de capas según DDD
- */
+
 @Component
 public class FuncionarioMapper {
     
